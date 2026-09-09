@@ -1,31 +1,11 @@
-export default {
-  type: "classInfo",
-  localName: "Rating",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "provider",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "value",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "count",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "date",
-      typeInfo: "CustomTypes.Date",
-    },
-  ],
-};
+import type { Rating } from "../../types/response.js";
+import { Double, Integer, Text, object } from "../engine.js";
+import DateValue from "../types/Date.js";
+
+export default object<Rating>({
+  id: Text,
+  provider: Text,
+  value: Double,
+  count: Integer,
+  date: DateValue,
+});

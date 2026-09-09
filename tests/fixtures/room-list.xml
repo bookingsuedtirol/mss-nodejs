@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <header>
+    <error>
+      <code>0</code>
+      <message>OK</message>
+    </error>
+    <result_id>00000000000000000000000000000000</result_id>
+    <source>example</source>
+    <source_id>0</source_id>
+    <paging>
+      <count>1</count>
+      <total>100</total>
+    </paging>
+    <rate_limit>
+      <limit>1000/60</limit>
+      <remaining>999</remaining>
+      <reset>60</reset>
+    </rate_limit>
+    <time>1.00 ms</time>
+  </header>
+  <result>
+    <hotel>
+      <id>9002</id>
+      <id_lts />
+      <bookable>1</bookable>
+      <currency>EUR</currency>
+      <channel>
+        <channel_id>example</channel_id>
+        <room_description>
+          <room>
+            <room_id>25722</room_id>
+            <room_type>1</room_type>
+            <room_code>EXAMPLE</room_code>
+            <room_lts_id />
+            <occupancy>
+              <min>1</min>
+              <max>2</max>
+              <std>2</std>
+              <mfp>1</mfp>
+            </occupancy>
+            <price_from>151</price_from>
+            <properties>
+              <min>1</min>
+              <max>2</max>
+              <std>2</std>
+              <mfp>1</mfp>
+              <area>22</area>
+              <bed_rooms>1</bed_rooms>
+              <living_rooms>0</living_rooms>
+              <dining_rooms>0</dining_rooms>
+              <bath_rooms>1</bath_rooms>
+              <wc_rooms>1</wc_rooms>
+            </properties>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <features>0</features>
+            <features_view>
+              <feature>
+                <id>64</id>
+                <title>Single bed</title>
+              </feature>
+              <feature>
+                <id>66</id>
+                <title>Additional bed available</title>
+              </feature>
+            </features_view>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <time>0</time>
+                <width>1920</width>
+                <height>1280</height>
+                <copyright />
+                <title />
+              </picture>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <time>0</time>
+                <width>1600</width>
+                <height>900</height>
+                <copyright />
+                <title />
+              </picture>
+            </pictures>
+            <room_numbers>
+              <number>1</number>
+              <number>2</number>
+            </room_numbers>
+          </room>
+          <room>
+            <room_id>25723</room_id>
+            <room_type>1</room_type>
+            <room_code>EXAMPLE</room_code>
+            <room_lts_id />
+            <occupancy>
+              <min>1</min>
+              <max>4</max>
+              <std>2</std>
+              <mfp>2</mfp>
+            </occupancy>
+            <price_from>90</price_from>
+            <properties>
+              <min>1</min>
+              <max>4</max>
+              <std>2</std>
+              <mfp>2</mfp>
+              <area>12</area>
+              <bed_rooms>1</bed_rooms>
+              <living_rooms>0</living_rooms>
+              <dining_rooms>0</dining_rooms>
+              <bath_rooms>1</bath_rooms>
+              <wc_rooms>1</wc_rooms>
+            </properties>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <features>0</features>
+            <features_view>
+              <feature>
+                <id>64</id>
+                <title>Single bed</title>
+              </feature>
+              <feature>
+                <id>65</id>
+                <title>Double bed</title>
+              </feature>
+            </features_view>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <time>0</time>
+                <width>800</width>
+                <height>1200</height>
+                <copyright />
+                <title />
+              </picture>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <time>0</time>
+                <width>812</width>
+                <height>541</height>
+                <copyright />
+                <title />
+              </picture>
+            </pictures>
+            <room_numbers>
+              <number>27</number>
+              <number>4</number>
+            </room_numbers>
+          </room>
+        </room_description>
+      </channel>
+    </hotel>
+  </result>
+  <debug />
+</root>

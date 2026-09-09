@@ -1,61 +1,18 @@
-export default {
-  type: "classInfo",
-  localName: "Options",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "hotel_details",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_details",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room_details",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "special_details",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "picture_date",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "lts_bookable",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "get_availability",
-      typeInfo: "CustomTypes.Boolean",
-    },
-    {
-      type: "element",
-      name: "get_restrictions",
-      typeInfo: "CustomTypes.Boolean",
-    },
-    {
-      type: "element",
-      name: "get_roomdetails",
-      typeInfo: "CustomTypes.Boolean",
-    },
-    {
-      type: "element",
-      name: "base_price",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "pricelist_details",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Options } from "../../types/request.js";
+import { Integer, object } from "../engine.js";
+import Bool from "../types/Boolean.js";
+import DateValue from "../types/Date.js";
+
+export default object<Options>({
+  hotel_details: Integer,
+  offer_details: Integer,
+  room_details: Integer,
+  special_details: Integer,
+  picture_date: DateValue,
+  lts_bookable: Integer,
+  get_availability: Bool,
+  get_restrictions: Bool,
+  get_roomdetails: Bool,
+  base_price: Integer,
+  pricelist_details: Integer,
+});

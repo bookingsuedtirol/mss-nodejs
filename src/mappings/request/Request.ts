@@ -1,31 +1,15 @@
-export default {
-  type: "classInfo",
-  localName: "Request",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "search",
-      typeInfo: "MSS.Search",
-    },
-    {
-      type: "element",
-      name: "options",
-      typeInfo: "MSS.Options",
-    },
-    {
-      type: "element",
-      name: "order",
-      typeInfo: "MSS.Order",
-    },
-    {
-      type: "element",
-      name: "data",
-      typeInfo: "MSS.Data",
-    },
-    {
-      type: "element",
-      name: "logging",
-      typeInfo: "MSS.Logging",
-    },
-  ],
-};
+import type { Request } from "../../types/request.js";
+import { object } from "../engine.js";
+import Data from "./Data.js";
+import Logging from "./Logging.js";
+import Options from "./Options.js";
+import Order from "./Order.js";
+import Search from "./Search.js";
+
+export default object<Request>({
+  search: () => Search,
+  options: () => Options,
+  order: () => Order,
+  data: () => Data,
+  logging: () => Logging,
+});

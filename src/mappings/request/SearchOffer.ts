@@ -1,37 +1,13 @@
-export default {
-  type: "classInfo",
-  localName: "SearchOffer",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "arrival",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "departure",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "service",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room",
-      collection: true,
-      typeInfo: "MSS.Room",
-    },
-    {
-      type: "element",
-      name: "feature",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "theme",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { SearchOffer } from "../../types/request.js";
+import { Integer, list, object } from "../engine.js";
+import DateValue from "../types/Date.js";
+import Room from "./Room.js";
+
+export default object<SearchOffer>({
+  arrival: DateValue,
+  departure: DateValue,
+  service: Integer,
+  room: list(() => Room),
+  feature: Integer,
+  theme: Integer,
+});

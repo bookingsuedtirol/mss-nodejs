@@ -1,18 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "SearchLocation",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "location",
-      collection: true,
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "location_lts",
-      collection: true,
-      typeInfo: "String",
-    },
-  ],
-};
+import type { SearchLocation } from "../../types/request.js";
+import { Integer, Text, list, object } from "../engine.js";
+
+export default object<SearchLocation>({
+  location: list(Integer),
+  location_lts: list(Text),
+});

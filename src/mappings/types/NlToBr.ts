@@ -1,15 +1,6 @@
-import jsonix from "jsonix";
-const { Jsonix } = jsonix;
+import { simple } from "../engine.js";
 
-export default Jsonix.Class(Jsonix.Schema.XSD.AnySimpleType, {
-  name: "CustomTypes.NlToBr",
-  print(text: string) {
-    Jsonix.Util.Ensure.ensureString(text);
-    return text;
-  },
-  parse(text: string) {
-    Jsonix.Util.Ensure.ensureString(text);
-    return text.replace(/(\r\n|\r|\n)/g, "<br />");
-  },
-  CLASS_NAME: "CustomTypes.NlToBr",
+export default simple<string>({
+  parse: (text) => text.replace(/(\r\n|\r|\n)/g, "<br />"),
+  print: (text) => text,
 });

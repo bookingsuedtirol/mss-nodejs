@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Order",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "field",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "dir",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Order } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Order>({
+  field: Text,
+  dir: Text,
+});

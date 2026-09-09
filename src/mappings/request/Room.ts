@@ -1,37 +1,11 @@
-export default {
-  type: "classInfo",
-  localName: "Room",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "offer_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "service",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room_type",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room_seq",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "person",
-      collection: true,
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Room } from "../../types/request.js";
+import { Integer, list, object } from "../engine.js";
+
+export default object<Room>({
+  offer_id: Integer,
+  room_id: Integer,
+  service: Integer,
+  room_type: Integer,
+  room_seq: Integer,
+  person: list(Integer),
+});

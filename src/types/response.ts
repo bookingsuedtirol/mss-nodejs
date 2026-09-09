@@ -48,7 +48,7 @@ export interface PaymentTerm {
   ccards: number;
   priority: number;
   bank: Bank;
-  description: number;
+  description: string;
 }
 
 export interface CheckInOut {
@@ -162,6 +162,8 @@ export interface LTSData {
 
 export interface Matching {
   id_bok: number;
+  id_gog: number;
+  id_lau: number;
   id_exp: number;
   id_hrs: number;
   id_htl: number;
@@ -318,7 +320,7 @@ export interface Room {
   room_details: RoomDetail[];
   room_free: number;
   room_id: number;
-  room_lts_id: number;
+  room_lts_id: string;
   room_numbers: string[];
   room_persons: string;
   room_price: Price[];
@@ -337,7 +339,7 @@ export interface RoomDetail {
 export interface RoomPrice {
   offer_id: number;
   price_details: Price[];
-  price_inclusive: Price[];
+  price_inclusive: Price;
   price_total: Price;
   room_id: number;
   room_seq: number;

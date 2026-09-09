@@ -1,21 +1,10 @@
-export default {
-  type: "classInfo",
-  localName: "Root",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "version",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "header",
-      typeInfo: "MSS.Header",
-    },
-    {
-      type: "element",
-      name: "request",
-      typeInfo: "MSS.Request",
-    },
-  ],
-};
+import type { Root } from "../../types/request.js";
+import { object, textAs } from "../engine.js";
+import Header from "./Header.js";
+import Request from "./Request.js";
+
+export default object<Root>({
+  version: textAs(),
+  header: () => Header,
+  request: () => Request,
+});

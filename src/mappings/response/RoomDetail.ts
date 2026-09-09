@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "RoomDetail",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "number",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "availability",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { RoomDetail } from "../../types/response.js";
+import { Text, object } from "../engine.js";
+
+export default object<RoomDetail>({
+  number: Text,
+  availability: Text,
+});

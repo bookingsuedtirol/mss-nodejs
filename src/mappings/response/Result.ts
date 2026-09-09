@@ -1,18 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Result",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "hotel",
-      collection: true,
-      typeInfo: "MSS.Hotel",
-    },
-    {
-      type: "element",
-      name: "special",
-      collection: true,
-      typeInfo: "MSS.Special",
-    },
-  ],
-};
+import type { Result } from "../../types/response.js";
+import { list, object } from "../engine.js";
+import Hotel from "./Hotel.js";
+import Special from "./Special.js";
+
+export default object<Result>({
+  hotel: list(() => Hotel),
+  special: list(() => Special),
+});

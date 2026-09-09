@@ -1,21 +1,8 @@
-export default {
-  type: "classInfo",
-  localName: "SearchDistance",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "latitude",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "longitude",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "radius",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { SearchDistance } from "../../types/request.js";
+import { Double, Integer, object } from "../engine.js";
+
+export default object<SearchDistance>({
+  latitude: Double,
+  longitude: Double,
+  radius: Integer,
+});

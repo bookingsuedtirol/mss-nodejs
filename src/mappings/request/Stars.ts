@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Stars",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "min",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "max",
-      typeInfo: "Double",
-    },
-  ],
-};
+import type { Stars } from "../../types/request.js";
+import { Double, object } from "../engine.js";
+
+export default object<Stars>({
+  min: Double,
+  max: Double,
+});

@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Tracking",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "partner",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "media",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "campaign",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "companyinfo",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Tracking } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Tracking>({
+  partner: Text,
+  media: Text,
+  campaign: Text,
+  companyinfo: Text,
+});

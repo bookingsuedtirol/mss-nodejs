@@ -1,65 +1,25 @@
-export default {
-  type: "classInfo",
-  localName: "Offer",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "offer_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_gid",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_base_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_typ",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_show",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "offer_title",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "title",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "offer_description",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "description",
-      typeInfo: "CustomTypes.NormalizedHTMLString",
-    },
-    {
-      type: "element",
-      name: "pictures",
-      wrapperElementName: "pictures",
-      collection: true,
-      typeInfo: "MSS.Picture",
-    },
-    {
-      type: "element",
-      name: "themes",
-      wrapperElementName: "themes",
-      collection: true,
-      typeInfo: "MSS.Theme",
-    },
-  ],
-};
+import type { Offer } from "../../types/response.js";
+import { Integer, Text, list, object, wrapped } from "../engine.js";
+import HtmlText from "../types/NormalizedHTMLString.js";
+import Picture from "./Picture.js";
+import Theme from "./Theme.js";
+
+export default object<Offer>({
+  offer_id: Integer,
+  offer_gid: Integer,
+  offer_base_id: Integer,
+  offer_typ: Integer,
+  offer_show: Integer,
+  offer_title: Text,
+  title: Text,
+  offer_description: Text,
+  description: HtmlText,
+  pictures: wrapped(
+    "pictures",
+    list(() => Picture),
+  ),
+  themes: wrapped(
+    "themes",
+    list(() => Theme),
+  ),
+});

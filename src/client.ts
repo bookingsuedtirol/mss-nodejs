@@ -1,10 +1,9 @@
-import jsonix from "jsonix";
 import wretch from "wretch";
 import AbortAddon from "wretch/addons/abort";
-import type { Request, Response } from "./index.js";
+import type { Request } from "./index.js";
+import { Marshaller, Unmarshaller } from "./mappings/engine.js";
 import requestMappings from "./mappings/request/index.js";
 import responseMappings from "./mappings/response/index.js";
-const { Jsonix } = jsonix;
 
 const api = wretch("https://easychannel.it/mss/mss_service.php")
   .addon(AbortAddon())
@@ -48,10 +47,8 @@ const makeMSSRequest = async (
   }
 };
 
-const marshaller = new Jsonix.Context([requestMappings]).createMarshaller();
-const unmarshaller = new Jsonix.Context([
-  responseMappings,
-]).createUnmarshaller();
+const marshaller = new Marshaller(requestMappings);
+const unmarshaller = new Unmarshaller(responseMappings);
 
 export interface ClientSettings {
   user: string;
@@ -89,9 +86,9 @@ export class Client {
   request = async (callback: (payload: Request.Root) => Request.Root) => {
     const newRequest = callback(structuredClone(this.#defaultPayload));
 
-    const requestBody = marshaller.marshalString({ root: newRequest });
+    const requestBody = marshaller.marshalString(newRequest);
     const { body, httpStatusCode } = await makeMSSRequest(requestBody);
-    const data: Response.Root = unmarshaller.unmarshalString(body).value;
+    const data = unmarshaller.unmarshalString(body);
     modifyOutput(data);
 
     const { error } = data.header;
@@ -107,14 +104,10 @@ export class Client {
   };
 }
 
-const modifyOutput = (object: any): void => {
+// Exported for the snapshot generator in tests/, not part of the public API.
+export const modifyOutput = (object: any): void => {
   for (const key in object) {
     if (Object.hasOwn(object, key)) {
-      // Remove TYPE_NAME property
-      if (key === "TYPE_NAME") {
-        delete object[key];
-      }
-
       // Convert empty strings to null (happens with empty tags <example />)
       if (object[key] === "") {
         object[key] = null;

@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Location",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id_city",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_community",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_region",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_area",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Location } from "../../types/response.js";
+import { Integer, object } from "../engine.js";
+
+export default object<Location>({
+  id_city: Integer,
+  id_community: Integer,
+  id_region: Integer,
+  id_area: Integer,
+});

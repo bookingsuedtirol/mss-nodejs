@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Feature",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "title",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Feature } from "../../types/response.js";
+import { Integer, Text, object } from "../engine.js";
+
+export default object<Feature>({
+  id: Integer,
+  title: Text,
+});

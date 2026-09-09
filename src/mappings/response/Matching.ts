@@ -1,36 +1,11 @@
-export default {
-  type: "classInfo",
-  localName: "Matching",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id_bok",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_exp",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_htl",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_hrs",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_gog",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "id_lau",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Matching } from "../../types/response.js";
+import { Integer, object } from "../engine.js";
+
+export default object<Matching>({
+  id_bok: Integer,
+  id_exp: Integer,
+  id_htl: Integer,
+  id_hrs: Integer,
+  id_gog: Integer,
+  id_lau: Integer,
+});

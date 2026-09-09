@@ -14,7 +14,8 @@
   "scripts": {
     "prepublishOnly": "npm run build",
     "build": "tsc",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json",
+    "test": "tsx --test tests/*.test.ts",
     "dev": "tsx ./src/examples/simple.ts"
   },
   "repository": {
@@ -32,13 +33,13 @@
   },
   "homepage": "https://github.com/bookingsuedtirol/mss-nodejs#readme",
   "dependencies": {
-    "jsonix": "^3.0.0",
+    "fast-xml-parser": "^5.11.1",
     "sanitize-html": "^2.19.0",
-    "wretch": "^3.1.2",
-    "xmldom": "npm:@xmldom/xmldom@^0.9.12"
+    "wretch": "^3.1.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@prettier/plugin-xml": "^3.4.2",
     "@types/node": "^24.19.5",
     "@types/sanitize-html": "^2.16.2",
     "dotenv": "^18.0.10",

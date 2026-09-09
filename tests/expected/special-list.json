@@ -1,0 +1,107 @@
+{
+  "header": {
+    "error": {
+      "code": 0,
+      "message": "OK"
+    },
+    "result_id": "00000000000000000000000000000000",
+    "source": "example",
+    "paging": {
+      "count": 1,
+      "total": 100
+    },
+    "time": "1.00 ms"
+  },
+  "result": {
+    "special": [
+      {
+        "offer_id": 1942598,
+        "status": 1,
+        "offer_typ": 52,
+        "special_typ": 1,
+        "special_premium": 0,
+        "days_arrival": 127,
+        "days_departure": 127,
+        "days_dur_min": 3,
+        "days_dur_max": 0,
+        "days_arrival_min": 0,
+        "days_arrival_max": 0,
+        "children_min": 0,
+        "children_max": 0,
+        "adults_min": 0,
+        "adults_max": 0,
+        "pers_age_min": 0,
+        "child_age_min": 0,
+        "child_age_max": 18,
+        "adult_age_min": 18,
+        "valid_start": "2025-02-05T00:00:00.000Z",
+        "valid_end": "2026-10-21T00:00:00.000Z",
+        "title": "Example Title",
+        "description": "<p><strong>Example</strong> description</p>\n<p>Second paragraph</p>",
+        "hotels": [
+          {
+            "id": 9002,
+            "channel": {
+              "channel_id": "example",
+              "from_price": 261
+            }
+          }
+        ],
+        "seasons": [
+          {
+            "date_start": "2025-02-05T00:00:00.000Z",
+            "date_end": "2026-10-21T00:00:00.000Z"
+          }
+        ],
+        "services": [1, 2],
+        "inclusive": [
+          {
+            "price_id": 82939,
+            "price_typ": 25,
+            "title": "Example Title"
+          },
+          {
+            "price_id": 650330,
+            "price_typ": 25,
+            "title": "Example Title",
+            "pictures": [
+              {
+                "url": "https://www.example.com/image.jpg",
+                "time": 0,
+                "copyright": null,
+                "width": 1600,
+                "height": 1066
+              }
+            ]
+          }
+        ],
+        "pictures": [
+          {
+            "url": "https://www.example.com/image.jpg",
+            "time": 0,
+            "copyright": null,
+            "width": 1600,
+            "height": 1066
+          },
+          {
+            "url": "https://www.example.com/image.jpg",
+            "time": 0,
+            "copyright": null,
+            "width": 1600,
+            "height": 1060
+          }
+        ],
+        "themes": [
+          {
+            "id": 3,
+            "title": "Family"
+          },
+          {
+            "id": 11,
+            "title": "Summer activities"
+          }
+        ]
+      }
+    ]
+  }
+}

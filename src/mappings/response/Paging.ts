@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Paging",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "count",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "total",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Paging } from "../../types/response.js";
+import { Integer, object } from "../engine.js";
+
+export default object<Paging>({
+  count: Integer,
+  total: Integer,
+});

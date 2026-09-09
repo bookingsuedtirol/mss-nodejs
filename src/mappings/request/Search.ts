@@ -1,93 +1,30 @@
-export default {
-  type: "classInfo",
-  localName: "Search",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "lang",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "result_id",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "agent",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "id",
-      collection: true,
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "search_hotel",
-      typeInfo: "MSS.SearchHotel",
-    },
-    {
-      type: "element",
-      name: "search_location",
-      typeInfo: "MSS.SearchLocation",
-    },
-    {
-      type: "element",
-      name: "search_distance",
-      typeInfo: "MSS.SearchDistance",
-    },
-    {
-      type: "element",
-      name: "search_offer",
-      typeInfo: "MSS.SearchOffer",
-    },
-    {
-      type: "element",
-      name: "search_lts",
-      typeInfo: "MSS.SearchLTS",
-    },
-    {
-      type: "element",
-      name: "search_special",
-      typeInfo: "MSS.SearchSpecial",
-    },
-    {
-      type: "element",
-      name: "search_availability",
-      typeInfo: "MSS.SearchAvailability",
-    },
-    {
-      type: "element",
-      name: "search_pricelist",
-      typeInfo: "MSS.SearchPriceList",
-    },
-    {
-      type: "element",
-      name: "in",
-      collection: true,
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "transaction_id",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "booking_id",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "guest_email",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "pic_group_id",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Search } from "../../types/request.js";
+import { Integer, Text, list, object, textAs } from "../engine.js";
+import SearchAvailability from "./SearchAvailability.js";
+import SearchDistance from "./SearchDistance.js";
+import SearchHotel from "./SearchHotel.js";
+import SearchLTS from "./SearchLts.js";
+import SearchLocation from "./SearchLocation.js";
+import SearchOffer from "./SearchOffer.js";
+import SearchPriceList from "./SearchPriceList.js";
+import SearchSpecial from "./SearchSpecial.js";
+
+export default object<Search>({
+  lang: textAs(),
+  result_id: Text,
+  agent: Text,
+  id: list(Integer),
+  search_hotel: () => SearchHotel,
+  search_location: () => SearchLocation,
+  search_distance: () => SearchDistance,
+  search_offer: () => SearchOffer,
+  search_lts: () => SearchLTS,
+  search_special: () => SearchSpecial,
+  search_availability: () => SearchAvailability,
+  search_pricelist: () => SearchPriceList,
+  in: list(Integer),
+  transaction_id: Text,
+  booking_id: Text,
+  guest_email: Text,
+  pic_group_id: Integer,
+});

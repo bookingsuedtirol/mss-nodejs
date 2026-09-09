@@ -1,11 +1,6 @@
-export default {
-  type: "classInfo",
-  localName: "Logging",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "step",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Logging } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Logging>({
+  step: Text,
+});

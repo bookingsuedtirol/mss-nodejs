@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <header>
+    <error>
+      <code>0</code>
+      <message>OK</message>
+    </error>
+    <result_id>00000000000000000000000000000000</result_id>
+    <source>example</source>
+    <source_id>0</source_id>
+    <paging>
+      <count>1</count>
+      <total>100</total>
+    </paging>
+    <rate_limit>
+      <limit>1000/60</limit>
+      <remaining>999</remaining>
+      <reset>60</reset>
+    </rate_limit>
+    <time>1.00 ms</time>
+  </header>
+  <result>
+    <hotel>
+      <id>9002</id>
+      <pictures>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1600</width>
+          <height>900</height>
+          <copyright />
+          <title />
+          <link />
+        </picture>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1600</width>
+          <height>1181</height>
+          <copyright />
+          <title />
+          <link />
+        </picture>
+      </pictures>
+    </hotel>
+  </result>
+  <debug />
+</root>

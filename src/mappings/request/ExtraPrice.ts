@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "ExtraPrice",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "price_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "price_amount",
-      typeInfo: "Decimal",
-    },
-  ],
-};
+import type { ExtraPrice } from "../../types/request.js";
+import { Decimal, Integer, object } from "../engine.js";
+
+export default object<ExtraPrice>({
+  price_id: Integer,
+  price_amount: Decimal,
+});

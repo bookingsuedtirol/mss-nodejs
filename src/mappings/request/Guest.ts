@@ -1,46 +1,15 @@
-export default {
-  type: "classInfo",
-  localName: "Guest",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "gender",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "prefix",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "firstname",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "lastname",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "email",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "phone",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "address",
-      typeInfo: "MSS.Address",
-    },
-    {
-      type: "element",
-      name: "newsletter",
-      typeInfo: "CustomTypes.Boolean",
-    },
-  ],
-};
+import type { Guest } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+import Bool from "../types/Boolean.js";
+import Address from "./Address.js";
+
+export default object<Guest>({
+  gender: Text,
+  prefix: Text,
+  firstname: Text,
+  lastname: Text,
+  email: Text,
+  phone: Text,
+  address: () => Address,
+  newsletter: Bool,
+});

@@ -1,21 +1,8 @@
-export default {
-  type: "classInfo",
-  localName: "LTSData",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "A0Ene",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "A0MTV",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "A0Rep",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { LTSData } from "../../types/response.js";
+import { Integer, object } from "../engine.js";
+
+export default object<LTSData>({
+  A0Ene: Integer,
+  A0MTV: Integer,
+  A0Rep: Integer,
+});

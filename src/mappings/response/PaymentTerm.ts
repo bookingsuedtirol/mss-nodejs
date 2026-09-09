@@ -1,46 +1,14 @@
-export default {
-  type: "classInfo",
-  localName: "PaymentTerm",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "owner_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "methods",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "prepayment",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "ccards",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "priority",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "bank",
-      typeInfo: "MSS.Bank",
-    },
-    {
-      type: "element",
-      name: "description",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { PaymentTerm } from "../../types/response.js";
+import { Integer, Text, object } from "../engine.js";
+import Bank from "./Bank.js";
+
+export default object<PaymentTerm>({
+  id: Integer,
+  owner_id: Integer,
+  methods: Integer,
+  prepayment: Integer,
+  ccards: Integer,
+  priority: Integer,
+  bank: () => Bank,
+  description: Text,
+});
