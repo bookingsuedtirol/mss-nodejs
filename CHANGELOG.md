@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Reject requests with a clear error if `user`, `password` or `source` is missing
+
 ### Fixed
 
 - Export `MSSError`, as documented in the readme

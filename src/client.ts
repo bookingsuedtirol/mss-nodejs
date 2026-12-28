@@ -47,6 +47,20 @@ const makeMSSRequest = async (
   }
 };
 
+// Checked per request rather than in the constructor, so that creating a client
+// at startup doesn't crash applications which never send a request.
+const assertCredentials = (credentials: Partial<ClientSettings>): void => {
+  const missing = (["user", "password", "source"] as const).filter(
+    (key) => !credentials[key],
+  );
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing MSS credentials: ${missing.join(", ")}. Pass them to the Client constructor or set MSS_USER, MSS_PASSWORD and MSS_SOURCE.`,
+    );
+  }
+};
+
 const marshaller = new Marshaller(requestMappings);
 const unmarshaller = new Unmarshaller(responseMappings);
 
@@ -85,6 +99,8 @@ export class Client {
    */
   request = async (callback: (payload: Request.Root) => Request.Root) => {
     const newRequest = callback(structuredClone(this.#defaultPayload));
+
+    assertCredentials(newRequest.header.credentials);
 
     const requestBody = marshaller.marshalString(newRequest);
     const { body, httpStatusCode } = await makeMSSRequest(requestBody);

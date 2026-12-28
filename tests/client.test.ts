@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MSSError } from "../src/index.js";
+import { Client, MSSError } from "../src/index.js";
 
 test("exports MSSError", () => {
   const error = new MSSError({
@@ -11,4 +11,12 @@ test("exports MSSError", () => {
   assert.ok(error instanceof Error);
   assert.equal(error.name, "MSSError");
   assert.equal(error.code, 2);
+});
+
+test("rejects requests without credentials", async () => {
+  const client = new Client({ user: "u", password: "", source: "" });
+  await assert.rejects(
+    client.request((req) => req),
+    /Missing MSS credentials: password, source\./,
+  );
 });
