@@ -33,22 +33,22 @@
   "homepage": "https://github.com/bookingsuedtirol/mss-nodejs#readme",
   "dependencies": {
     "jsonix": "^3.0.0",
-    "sanitize-html": "^2.18.0",
-    "wretch": "^3.0.9",
+    "sanitize-html": "^2.19.0",
+    "wretch": "^3.1.2",
     "xmldom": "npm:@xmldom/xmldom@^0.9.12"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "@types/sanitize-html": "^2.16.2",
-    "dotenv": "^18.0.6",
-    "eslint": "^10.12.0",
-    "globals": "^17.13.0",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "jiti": "^2.7.0",
     "prettier": "3.9.9",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.1"
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=24.0.0"
