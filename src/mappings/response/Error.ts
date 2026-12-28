@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Error",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "code",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "message",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Error } from "../../types/response.js";
+import { Integer, Text, object } from "../engine.js";
+
+export default object<Error>({
+  code: Integer,
+  message: Text,
+});

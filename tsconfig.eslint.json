@@ -1,7 +1,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "composite": true
+    "composite": true,
+    "rootDir": "."
   },
-  "include": ["eslint.config.ts"]
+  "include": ["eslint.config.ts", "tests"]
 }

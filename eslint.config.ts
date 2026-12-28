@@ -43,7 +43,11 @@ export default defineConfig(
           format: ["PascalCase"],
         },
         {
-          selector: ["objectLiteralProperty", "parameter"],
+          selector: [
+            "objectLiteralMethod",
+            "objectLiteralProperty",
+            "parameter",
+          ],
           format: null,
         },
         {
@@ -77,6 +81,20 @@ export default defineConfig(
         project: ["tsconfig.json", "tsconfig.eslint.json"],
         tsconfigRootDir: import.meta.dirname,
       },
+    },
+  },
+  {
+    files: ["tests/**"],
+    rules: {
+      "@typescript-eslint/naming-convention": "off",
+      "@typescript-eslint/no-floating-promises": [
+        "error",
+        {
+          allowForKnownSafeCalls: [
+            { from: "package", name: ["test"], package: "node:test" },
+          ],
+        },
+      ],
     },
   },
   { ignores: ["dist/"] },

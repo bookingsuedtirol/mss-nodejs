@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Form",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "url_success",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "url_failure",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Form } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Form>({
+  url_success: Text,
+  url_failure: Text,
+});

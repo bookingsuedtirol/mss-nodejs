@@ -1,26 +1,10 @@
-export default {
-  type: "classInfo",
-  localName: "Company",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "name",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "taxnumber",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "recipient_code",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "address",
-      typeInfo: "MSS.Address",
-    },
-  ],
-};
+import type { Company } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+import Address from "./Address.js";
+
+export default object<Company>({
+  name: Text,
+  taxnumber: Text,
+  recipient_code: Text,
+  address: () => Address,
+});

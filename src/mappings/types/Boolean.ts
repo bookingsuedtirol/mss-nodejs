@@ -1,15 +1,11 @@
-import jsonix from "jsonix";
-const { Jsonix } = jsonix;
+import { simple } from "../engine.js";
 
-export default Jsonix.Class(Jsonix.Schema.XSD.AnySimpleType, {
-  name: "CustomTypes.Boolean",
-  print(value: boolean) {
-    Jsonix.Util.Ensure.ensureBoolean(value);
+export default simple<boolean>({
+  parse: (text) => text === "1",
+  print: (value) => {
+    if (typeof value !== "boolean") {
+      throw new Error(`Value [${String(value)}] is not a boolean`);
+    }
     return value ? "1" : "0";
   },
-  parse(text: string) {
-    Jsonix.Util.Ensure.ensureString(text);
-    return text === "1";
-  },
-  CLASS_NAME: "CustomTypes.Boolean",
 });

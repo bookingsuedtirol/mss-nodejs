@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <header>
+    <error>
+      <code>0</code>
+      <message>OK</message>
+    </error>
+    <result_id>00000000000000000000000000000000</result_id>
+    <source>example</source>
+    <source_id>0</source_id>
+    <paging>
+      <count>1</count>
+      <total>100</total>
+    </paging>
+    <rate_limit>
+      <limit>1000/60</limit>
+      <remaining>999</remaining>
+      <reset>60</reset>
+    </rate_limit>
+    <time>1.00 ms</time>
+  </header>
+  <result>
+    <hotel>
+      <id>9002</id>
+      <id_lts />
+      <bookable>1</bookable>
+      <currency>EUR</currency>
+      <channel>
+        <channel_id>example</channel_id>
+        <room_price>
+          <price>
+            <room_id>25722</room_id>
+            <room_seq>1</room_seq>
+            <offer_id>9370692</offer_id>
+            <cancel_policy_id>36287</cancel_policy_id>
+            <payment_term_id>73450</payment_term_id>
+            <price_details>
+              <price>
+                <price_typ>0</price_typ>
+                <price_id>9370692</price_id>
+                <supplement>0</supplement>
+                <title />
+                <description />
+                <price_ws>3000</price_ws>
+                <price_bb>906</price_bb>
+                <price_hb>6906</price_hb>
+              </price>
+              <price>
+                <price_typ>25</price_typ>
+                <price_id>8126302</price_id>
+                <supplement>2</supplement>
+                <title>Example Title</title>
+                <description />
+                <price_ws>0</price_ws>
+                <price_bb>0</price_bb>
+                <price_hb>0</price_hb>
+                <price_fb>0</price_fb>
+                <price_ai>0</price_ai>
+              </price>
+            </price_details>
+            <price_total>
+              <price_typ>0</price_typ>
+              <price_ws>3000</price_ws>
+              <price_bb>906</price_bb>
+              <price_hb>6906</price_hb>
+              <price_fb>0</price_fb>
+              <price_ai>0</price_ai>
+            </price_total>
+            <price_inclusive>
+              <price_typ>0</price_typ>
+              <price_ws>3000</price_ws>
+              <price_bb>906</price_bb>
+              <price_hb>6906</price_hb>
+              <price_fb>0</price_fb>
+              <price_ai>0</price_ai>
+            </price_inclusive>
+          </price>
+          <price>
+            <room_id>25725</room_id>
+            <room_seq>1</room_seq>
+            <offer_id>2215962</offer_id>
+            <cancel_policy_id>36276</cancel_policy_id>
+            <payment_term_id>73450</payment_term_id>
+            <price_details>
+              <price>
+                <price_typ>0</price_typ>
+                <price_id>2215962</price_id>
+                <supplement>0</supplement>
+                <title />
+                <description />
+                <price_ws>381</price_ws>
+                <price_bb>1656</price_bb>
+                <price_hb>1800</price_hb>
+              </price>
+              <price>
+                <price_typ>25</price_typ>
+                <price_id>263267</price_id>
+                <supplement>2</supplement>
+                <title>Example Title</title>
+                <description
+                >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+                <pictures>
+                  <picture>
+                    <url>https://www.example.com/image.jpg</url>
+                    <copyright />
+                    <width>1600</width>
+                    <height>1066</height>
+                  </picture>
+                </pictures>
+                <price_ws>400</price_ws>
+                <price_bb>400</price_bb>
+                <price_hb>400</price_hb>
+              </price>
+              <price>
+                <price_typ>25</price_typ>
+                <price_id>82939</price_id>
+                <supplement>2</supplement>
+                <title>Example Title</title>
+                <description />
+                <price_ws>0</price_ws>
+                <price_bb>0</price_bb>
+                <price_hb>0</price_hb>
+                <price_fb>0</price_fb>
+                <price_ai>0</price_ai>
+              </price>
+            </price_details>
+            <price_total>
+              <price_typ>0</price_typ>
+              <price_ws>481</price_ws>
+              <price_bb>1756</price_bb>
+              <price_hb>1900</price_hb>
+              <price_fb>0</price_fb>
+              <price_ai>0</price_ai>
+            </price_total>
+            <price_inclusive>
+              <price_typ>0</price_typ>
+              <price_ws>881</price_ws>
+              <price_bb>2156</price_bb>
+              <price_hb>2300</price_hb>
+              <price_fb>0</price_fb>
+              <price_ai>0</price_ai>
+            </price_inclusive>
+          </price>
+        </room_price>
+        <room_description>
+          <room>
+            <room_id>25722</room_id>
+            <room_type>1</room_type>
+            <room_free>3</room_free>
+            <room_code>EXAMPLE</room_code>
+            <features>0</features>
+            <features_view>
+              <feature>
+                <id>64</id>
+                <title>Single bed</title>
+              </feature>
+              <feature>
+                <id>66</id>
+                <title>Additional bed available</title>
+              </feature>
+            </features_view>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>1920</width>
+                <height>1280</height>
+              </picture>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>1600</width>
+                <height>900</height>
+              </picture>
+            </pictures>
+            <properties>
+              <min>1</min>
+              <max>2</max>
+              <std>2</std>
+              <area>22</area>
+              <bed_rooms>1</bed_rooms>
+              <living_rooms>0</living_rooms>
+              <dining_rooms>0</dining_rooms>
+              <bath_rooms>1</bath_rooms>
+              <wc_rooms>1</wc_rooms>
+            </properties>
+          </room>
+          <room>
+            <room_id>25723</room_id>
+            <room_type>1</room_type>
+            <room_free>3</room_free>
+            <room_code>EXAMPLE</room_code>
+            <features>0</features>
+            <features_view>
+              <feature>
+                <id>64</id>
+                <title>Single bed</title>
+              </feature>
+              <feature>
+                <id>65</id>
+                <title>Double bed</title>
+              </feature>
+            </features_view>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>800</width>
+                <height>1200</height>
+              </picture>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>812</width>
+                <height>541</height>
+              </picture>
+            </pictures>
+            <properties>
+              <min>1</min>
+              <max>4</max>
+              <std>2</std>
+              <area>12</area>
+              <bed_rooms>1</bed_rooms>
+              <living_rooms>0</living_rooms>
+              <dining_rooms>0</dining_rooms>
+              <bath_rooms>1</bath_rooms>
+              <wc_rooms>1</wc_rooms>
+            </properties>
+          </room>
+        </room_description>
+        <offer_description>
+          <offer>
+            <offer_id>9370692</offer_id>
+            <offer_gid>0</offer_gid>
+            <offer_base_id>49143</offer_base_id>
+            <offer_typ>52</offer_typ>
+            <offer_show>0</offer_show>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright>Example Copyright</copyright>
+                <width>2667</width>
+                <height>4000</height>
+              </picture>
+            </pictures>
+          </offer>
+          <offer>
+            <offer_id>2215962</offer_id>
+            <offer_gid>0</offer_gid>
+            <offer_base_id>2215962</offer_base_id>
+            <offer_typ>10</offer_typ>
+            <offer_show>0</offer_show>
+            <title>Example Title</title>
+            <description />
+          </offer>
+        </offer_description>
+        <cancel_policies>
+          <cancel_policy>
+            <id>36287</id>
+            <owner_id>0</owner_id>
+            <priority>A00099999</priority>
+            <refundable>1</refundable>
+            <refundable_until>2026-11-08 23:59:59</refundable_until>
+            <penalties />
+            <manual>0</manual>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+          </cancel_policy>
+          <cancel_policy>
+            <id>73384</id>
+            <owner_id>0</owner_id>
+            <priority>A1000004805000096025003840200062400099999</priority>
+            <refundable>1</refundable>
+            <refundable_until>2026-10-13 23:59:59</refundable_until>
+            <penalties>
+              <penalty>
+                <percent>100</percent>
+                <datefrom>2026-11-07 00:00:00</datefrom>
+                <daysarrival>1</daysarrival>
+              </penalty>
+              <penalty>
+                <percent>50</percent>
+                <datefrom>2026-11-05 00:00:00</datefrom>
+                <daysarrival>3</daysarrival>
+              </penalty>
+            </penalties>
+            <manual>0</manual>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+          </cancel_policy>
+        </cancel_policies>
+        <payment_terms>
+          <payment_term>
+            <id>73450</id>
+            <owner_id>0</owner_id>
+            <methods>29</methods>
+            <prepayment>30</prepayment>
+            <priority>40</priority>
+            <bank>
+              <name>Example Account</name>
+              <iban>IT60X0542811101000000123456</iban>
+              <swift>ABCDITXX</swift>
+            </bank>
+            <insurance>
+              <insurance_type>2</insurance_type>
+              <agency_nr />
+              <subagency_nr />
+            </insurance>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+          </payment_term>
+          <payment_term>
+            <id>72730</id>
+            <owner_id>0</owner_id>
+            <methods>24</methods>
+            <prepayment>100</prepayment>
+            <priority>40</priority>
+            <bank>
+              <name>Example Account</name>
+              <iban>IT60X0542811101000000123456</iban>
+              <swift>ABCDITXX</swift>
+            </bank>
+            <insurance>
+              <insurance_type>2</insurance_type>
+              <agency_nr />
+              <subagency_nr />
+            </insurance>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+          </payment_term>
+        </payment_terms>
+        <service_price>
+          <price>
+            <price_typ>0</price_typ>
+            <price_id>50992</price_id>
+            <unit>0</unit>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>1600</width>
+                <height>1066</height>
+              </picture>
+            </pictures>
+            <price_ws>30</price_ws>
+            <price_bb>30</price_bb>
+            <price_hb>30</price_hb>
+            <price_fb>30</price_fb>
+            <price_ai>30</price_ai>
+          </price>
+          <price>
+            <price_typ>0</price_typ>
+            <price_id>34821</price_id>
+            <unit>0</unit>
+            <title>Example Title</title>
+            <description
+            >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+            <pictures>
+              <picture>
+                <url>https://www.example.com/image.jpg</url>
+                <copyright />
+                <width>750</width>
+                <height>655</height>
+              </picture>
+            </pictures>
+            <price_ws>30</price_ws>
+            <price_bb>30</price_bb>
+            <price_hb>30</price_hb>
+            <price_fb>30</price_fb>
+            <price_ai>30</price_ai>
+          </price>
+        </service_price>
+        <total_available>26</total_available>
+      </channel>
+    </hotel>
+  </result>
+  <debug />
+  <debug />
+</root>

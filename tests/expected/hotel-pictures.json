@@ -1,0 +1,40 @@
+{
+  "header": {
+    "error": {
+      "code": 0,
+      "message": "OK"
+    },
+    "result_id": "00000000000000000000000000000000",
+    "source": "example",
+    "paging": {
+      "count": 1,
+      "total": 100
+    },
+    "time": "1.00 ms"
+  },
+  "result": {
+    "hotel": [
+      {
+        "id": 9002,
+        "pictures": [
+          {
+            "url": "https://www.example.com/image.jpg",
+            "time": 0,
+            "title": null,
+            "copyright": null,
+            "width": 1600,
+            "height": 900
+          },
+          {
+            "url": "https://www.example.com/image.jpg",
+            "time": 0,
+            "title": null,
+            "copyright": null,
+            "width": 1600,
+            "height": 1181
+          }
+        ]
+      }
+    ]
+  }
+}

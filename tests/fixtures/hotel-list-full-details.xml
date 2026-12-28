@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <header>
+    <error>
+      <code>0</code>
+      <message>OK</message>
+    </error>
+    <result_id>00000000000000000000000000000000</result_id>
+    <source>example</source>
+    <source_id>0</source_id>
+    <paging>
+      <count>1</count>
+      <total>100</total>
+    </paging>
+    <rate_limit>
+      <limit>1000/60</limit>
+      <remaining>999</remaining>
+      <reset>60</reset>
+    </rate_limit>
+    <time>1.00 ms</time>
+  </header>
+  <result>
+    <hotel>
+      <id>9002</id>
+      <id_lts />
+      <bookable>1</bookable>
+      <currency>EUR</currency>
+      <name>Example Hotel</name>
+      <cin />
+      <type>1</type>
+      <stars>2</stars>
+      <language>de</language>
+      <price_engine>0</price_engine>
+      <price_from>42</price_from>
+      <available_from>2026-09-09</available_from>
+      <board>7</board>
+      <board_tq>1</board_tq>
+      <bookable_until>15:00</bookable_until>
+      <prices_changed_at>2026-09-09 14:59:06</prices_changed_at>
+      <availability_changed_at>2026-09-09 15:10:06</availability_changed_at>
+      <pers_age_min>14</pers_age_min>
+      <child_age_min>14</child_age_min>
+      <child_age_max>14</child_age_max>
+      <adult_age_min>14</adult_age_min>
+      <adult_cnt_max>4</adult_cnt_max>
+      <child_cnt_max>3</child_cnt_max>
+      <informal_mail>0</informal_mail>
+      <themes>7</themes>
+      <features>67108861</features>
+      <location>
+        <id_city>233</id_city>
+        <id_community>118</id_community>
+        <id_region>100</id_region>
+        <id_area>1</id_area>
+      </location>
+      <location_name>
+        <name_city>Example City</name_city>
+        <name_community>Example Community</name_community>
+        <name_region>Example Region</name_region>
+        <name_area>Example Area</name_area>
+      </location_name>
+      <geolocation>
+        <latitude>46.5</latitude>
+        <longitude>11.35</longitude>
+        <altitude>0</altitude>
+        <distance>0</distance>
+      </geolocation>
+      <address>
+        <street>Example Street 1</street>
+        <zip>00100</zip>
+        <city>Example City</city>
+        <country>IT</country>
+        <url_streetview>https://www.example.com/streetview</url_streetview>
+      </address>
+      <contact>
+        <email>info@example.com</email>
+        <phone>+39 0471 000000</phone>
+        <fax>+39 0471 000001</fax>
+        <web>https://www.example.com</web>
+      </contact>
+      <check_in>
+        <from>14:00</from>
+        <to>18:00</to>
+        <note />
+      </check_in>
+      <check_out>
+        <from>07:00</from>
+        <to>10:00</to>
+      </check_out>
+      <headline
+      >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</headline>
+      <description
+      >&lt;p&gt;&lt;strong&gt;Example&lt;/strong&gt; description&lt;/p&gt;&#13;
+&lt;p&gt;Second paragraph&lt;/p&gt;&lt;img src='x'&gt;</description>
+      <hotel_payment>
+        <methods>456</methods>
+        <bank>
+          <name>Example Account</name>
+          <iban>IT60X0542811101000000123456</iban>
+          <swift>ABCDITXX</swift>
+        </bank>
+      </hotel_payment>
+      <matching>
+        <id_gog>0</id_gog>
+      </matching>
+      <lts_data>
+        <A0Ene>0</A0Ene>
+        <A0MTV>0</A0MTV>
+        <A0Rep>0</A0Rep>
+      </lts_data>
+      <source_data>
+        <description />
+        <headline />
+        <url />
+      </source_data>
+      <tourist_tax_pppn>4</tourist_tax_pppn>
+      <logo>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1920</width>
+          <height>1600</height>
+          <copyright />
+          <title />
+        </picture>
+      </logo>
+      <gallery>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1600</width>
+          <height>1066</height>
+          <copyright>Example Copyright</copyright>
+          <title>Example Title</title>
+        </picture>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1600</width>
+          <height>1066</height>
+          <copyright />
+          <title />
+        </picture>
+      </gallery>
+      <pictures>
+        <picture>
+          <url>https://www.example.com/image.jpg</url>
+          <time>0</time>
+          <width>1600</width>
+          <height>1000</height>
+          <copyright>Example Copyright</copyright>
+          <title>Example Title</title>
+        </picture>
+      </pictures>
+      <features_view>
+        <feature>
+          <id>12</id>
+          <title>Barrier-free</title>
+        </feature>
+        <feature>
+          <id>8</id>
+          <title>Garden</title>
+        </feature>
+      </features_view>
+      <pos>
+        <id_pos>sinfo</id_pos>
+        <id_pos>widget</id_pos>
+      </pos>
+    </hotel>
+  </result>
+  <debug />
+</root>

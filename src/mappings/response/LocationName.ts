@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "LocationName",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "name_city",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "name_community",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "name_region",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "name_area",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { LocationName } from "../../types/response.js";
+import { Text, object } from "../engine.js";
+
+export default object<LocationName>({
+  name_city: Text,
+  name_community: Text,
+  name_region: Text,
+  name_area: Text,
+});

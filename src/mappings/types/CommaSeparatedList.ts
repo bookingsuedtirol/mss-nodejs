@@ -1,14 +1,7 @@
-import jsonix from "jsonix";
-const { Jsonix } = jsonix;
+import { simple } from "../engine.js";
 
-export default Jsonix.Class(Jsonix.Schema.XSD.AnySimpleType, {
-  name: "CustomTypes.CommaSeparatedList",
-  print(list: string[]) {
-    return list;
-  },
-  parse(text: string) {
-    Jsonix.Util.Ensure.ensureString(text);
-    return text.split(",").map((v) => v.trim());
-  },
-  CLASS_NAME: "CustomTypes.CommaSeparatedList",
+// A single element whose text holds a comma separated list.
+export default simple<string[]>({
+  parse: (text) => text.split(",").map((value) => value.trim()),
+  print: (list) => list.join(","),
 });

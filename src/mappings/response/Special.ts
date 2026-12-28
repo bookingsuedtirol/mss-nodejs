@@ -1,168 +1,58 @@
-export default {
-  type: "classInfo",
-  localName: "Special",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "offer_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "status",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "valid",
-      typeInfo: "CustomTypes.Boolean",
-    },
-    {
-      type: "element",
-      name: "offer_typ",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "special_typ",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "special_premium",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_arrival",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_departure",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_dur_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_dur_max",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_arrival_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "days_arrival_max",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "children_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "children_max",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "adults_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "adults_max",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "pers_age_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "child_age_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "child_age_max",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "adult_age_min",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "valid_start",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "valid_end",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "title",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "description",
-      typeInfo: "CustomTypes.NormalizedHTMLString",
-    },
-    {
-      type: "element",
-      name: "hotels",
-      wrapperElementName: "hotels",
-      collection: true,
-      typeInfo: "MSS.Hotel",
-    },
-    {
-      type: "element",
-      name: "seasons",
-      wrapperElementName: "seasons",
-      collection: true,
-      typeInfo: "MSS.Season",
-    },
-    {
-      type: "element",
-      name: "services",
-      wrapperElementName: "services",
-      collection: true,
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "inclusive",
-      wrapperElementName: "inclusive",
-      collection: true,
-      typeInfo: "MSS.Price",
-    },
-    {
-      type: "element",
-      name: "pictures",
-      wrapperElementName: "pictures",
-      collection: true,
-      typeInfo: "MSS.Picture",
-    },
-    {
-      type: "element",
-      name: "themes",
-      wrapperElementName: "themes",
-      collection: true,
-      typeInfo: "MSS.Theme",
-    },
-  ],
-};
+import type { Special } from "../../types/response.js";
+import { Integer, Text, list, object, wrapped } from "../engine.js";
+import Bool from "../types/Boolean.js";
+import DateValue from "../types/Date.js";
+import HtmlText from "../types/NormalizedHTMLString.js";
+import Hotel from "./Hotel.js";
+import Picture from "./Picture.js";
+import Price from "./Price.js";
+import Season from "./Season.js";
+import Theme from "./Theme.js";
+
+export default object<Special>({
+  offer_id: Integer,
+  status: Integer,
+  valid: Bool,
+  offer_typ: Integer,
+  special_typ: Integer,
+  special_premium: Integer,
+  days_arrival: Integer,
+  days_departure: Integer,
+  days_dur_min: Integer,
+  days_dur_max: Integer,
+  days_arrival_min: Integer,
+  days_arrival_max: Integer,
+  children_min: Integer,
+  children_max: Integer,
+  adults_min: Integer,
+  adults_max: Integer,
+  pers_age_min: Integer,
+  child_age_min: Integer,
+  child_age_max: Integer,
+  adult_age_min: Integer,
+  valid_start: DateValue,
+  valid_end: DateValue,
+  title: Text,
+  description: HtmlText,
+  hotels: wrapped(
+    "hotels",
+    list(() => Hotel),
+  ),
+  seasons: wrapped(
+    "seasons",
+    list(() => Season),
+  ),
+  services: wrapped("services", list(Integer)),
+  inclusive: wrapped(
+    "inclusive",
+    list(() => Price),
+  ),
+  pictures: wrapped(
+    "pictures",
+    list(() => Picture),
+  ),
+  themes: wrapped(
+    "themes",
+    list(() => Theme),
+  ),
+});

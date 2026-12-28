@@ -67,7 +67,7 @@ export interface Options {
   room_details?: RoomDetails;
   special_details?: SpecialDetails;
   pricelist_details?: PriceListDetails;
-  picture_date?: string;
+  picture_date?: Date;
   lts_bookable?: number;
   get_availability?: boolean;
   get_restrictions?: boolean;
@@ -245,6 +245,7 @@ export interface SearchDistance {
 
 export interface SearchOffer {
   arrival?: Date;
+  theme?: SpecialTheme;
   departure?: Date;
   service?: Board;
   feature?: RoomFeature;
@@ -297,7 +298,7 @@ export interface SearchLTS {
 }
 
 export interface SearchSpecial {
-  offerId?: number[];
+  offer_id?: number[];
   date_from?: Date;
   date_to?: Date;
   theme?: SpecialTheme;
@@ -410,7 +411,7 @@ export enum PaymentMethod {
 }
 
 export interface Details {
-  extr_price?: ExtraPrice[];
+  extra_price?: ExtraPrice[];
 }
 
 export interface ExtraPrice {

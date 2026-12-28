@@ -1,0 +1,16 @@
+<root>
+  <version>2.0</version>
+  <header>
+    <credentials>
+      <user>u</user>
+      <password>p</password>
+      <source>s</source>
+    </credentials>
+    <method>getHotelList</method>
+  </header>
+  <request>
+    <search>
+      <lang>de</lang>
+    </search>
+  </request>
+</root>

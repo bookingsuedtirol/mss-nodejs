@@ -1,41 +1,18 @@
-export default {
-  type: "classInfo",
-  localName: "Data",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "guest",
-      typeInfo: "MSS.Guest",
-    },
-    {
-      type: "element",
-      name: "company",
-      typeInfo: "MSS.Company",
-    },
-    {
-      type: "element",
-      name: "payment",
-      typeInfo: "MSS.Payment",
-    },
-    {
-      type: "element",
-      name: "note",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "details",
-      typeInfo: "MSS.Details",
-    },
-    {
-      type: "element",
-      name: "details",
-      typeInfo: "MSS.Form",
-    },
-    {
-      type: "element",
-      name: "tracking",
-      typeInfo: "MSS.Tracking",
-    },
-  ],
-};
+import type { Data } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+import Company from "./Company.js";
+import Details from "./Details.js";
+import Form from "./Form.js";
+import Guest from "./Guest.js";
+import Payment from "./Payment.js";
+import Tracking from "./Tracking.js";
+
+export default object<Data>({
+  guest: () => Guest,
+  company: () => Company,
+  payment: () => Payment,
+  note: Text,
+  details: () => Details,
+  form: () => Form,
+  tracking: () => Tracking,
+});

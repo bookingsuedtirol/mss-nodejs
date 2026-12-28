@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Geolocation",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "latitude",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "longitude",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "altitude",
-      typeInfo: "Double",
-    },
-    {
-      type: "element",
-      name: "distance",
-      typeInfo: "Double",
-    },
-  ],
-};
+import type { Geolocation } from "../../types/response.js";
+import { Double, object } from "../engine.js";
+
+export default object<Geolocation>({
+  latitude: Double,
+  longitude: Double,
+  altitude: Double,
+  distance: Double,
+});

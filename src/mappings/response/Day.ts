@@ -1,23 +1,13 @@
-export default {
-  type: "classInfo",
-  localName: "Day",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "date",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "free",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "restrictions",
-      wrapperElementName: "restrictions",
-      collection: true,
-      typeInfo: "MSS.Restriction",
-    },
-  ],
-};
+import type { Day } from "../../types/response.js";
+import { Integer, list, object, wrapped } from "../engine.js";
+import DateValue from "../types/Date.js";
+import Restriction from "./Restriction.js";
+
+export default object<Day>({
+  date: DateValue,
+  free: Integer,
+  restrictions: wrapped(
+    "restrictions",
+    list(() => Restriction),
+  ),
+});

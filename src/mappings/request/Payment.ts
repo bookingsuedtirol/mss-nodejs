@@ -1,16 +1,8 @@
-export default {
-  type: "classInfo",
-  localName: "Payment",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "method",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "invoice",
-      typeInfo: "CustomTypes.Boolean",
-    },
-  ],
-};
+import type { Payment } from "../../types/request.js";
+import { Integer, object } from "../engine.js";
+import Bool from "../types/Boolean.js";
+
+export default object<Payment>({
+  method: Integer,
+  invoice: Bool,
+});

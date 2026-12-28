@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Theme",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "title",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Theme } from "../../types/response.js";
+import { Integer, Text, object } from "../engine.js";
+
+export default object<Theme>({
+  id: Integer,
+  title: Text,
+});

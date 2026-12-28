@@ -1,108 +1,30 @@
-export default {
-  type: "classInfo",
-  localName: "Price",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "price_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "price_typ",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "title",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "price_title",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "description",
-      typeInfo: "CustomTypes.NormalizedHTMLString",
-    },
-    {
-      type: "element",
-      name: "price_description",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "supplement",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "price_supplement",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_ws",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_bb",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_hb",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_fb",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_ai",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_amount",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_value",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "price_total",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "unit",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "pictures",
-      wrapperElementName: "pictures",
-      collection: true,
-      typeInfo: "MSS.Picture",
-    },
-    {
-      type: "element",
-      name: "cancel_policy_id",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "payment_term_id",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Price } from "../../types/response.js";
+import { Decimal, Integer, Text, list, object, wrapped } from "../engine.js";
+import HtmlText from "../types/NormalizedHTMLString.js";
+import Picture from "./Picture.js";
+
+export default object<Price>({
+  price_id: Integer,
+  price_typ: Integer,
+  title: Text,
+  price_title: Text,
+  description: HtmlText,
+  price_description: Text,
+  supplement: Integer,
+  price_supplement: Decimal,
+  price_ws: Decimal,
+  price_bb: Decimal,
+  price_hb: Decimal,
+  price_fb: Decimal,
+  price_ai: Decimal,
+  price_amount: Decimal,
+  price_value: Decimal,
+  price_total: Decimal,
+  unit: Integer,
+  pictures: wrapped(
+    "pictures",
+    list(() => Picture),
+  ),
+  cancel_policy_id: Integer,
+  payment_term_id: Integer,
+});

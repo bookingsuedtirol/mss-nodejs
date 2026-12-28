@@ -1,21 +1,8 @@
-export default {
-  type: "classInfo",
-  localName: "Credentials",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "user",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "password",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "source",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Credentials } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Credentials>({
+  user: Text,
+  password: Text,
+  source: Text,
+});

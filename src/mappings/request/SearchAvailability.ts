@@ -1,28 +1,10 @@
-export default {
-  type: "classInfo",
-  localName: "SearchAvailability",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "date_from",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "date_to",
-      typeInfo: "CustomTypes.Date",
-    },
-    {
-      type: "element",
-      name: "offer_id",
-      collection: true,
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "room_id",
-      collection: true,
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { SearchAvailability } from "../../types/request.js";
+import { Integer, list, object } from "../engine.js";
+import DateValue from "../types/Date.js";
+
+export default object<SearchAvailability>({
+  date_from: DateValue,
+  date_to: DateValue,
+  offer_id: list(Integer),
+  room_id: list(Integer),
+});

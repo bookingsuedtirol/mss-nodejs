@@ -1,36 +1,11 @@
-export default {
-  type: "classInfo",
-  localName: "Address",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "street",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "zip",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "zipcode",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "city",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "country",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "url_streetview",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Address } from "../../types/response.js";
+import { Text, object } from "../engine.js";
+
+export default object<Address>({
+  street: Text,
+  zip: Text,
+  zipcode: Text,
+  city: Text,
+  country: Text,
+  url_streetview: Text,
+});

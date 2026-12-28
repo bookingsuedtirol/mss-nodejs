@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Address",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "street",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "zipcode",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "city",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "country",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Address } from "../../types/request.js";
+import { Text, object } from "../engine.js";
+
+export default object<Address>({
+  street: Text,
+  zipcode: Text,
+  city: Text,
+  country: Text,
+});

@@ -1,65 +1,41 @@
-export default {
-  type: "classInfo",
-  localName: "Channel",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "channel_id",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "offer_description",
-      wrapperElementName: "offer_description",
-      collection: true,
-      typeInfo: "MSS.Offer",
-    },
-    {
-      type: "element",
-      name: "room_price",
-      wrapperElementName: "room_price",
-      collection: true,
-      typeInfo: "MSS.RoomPrice",
-    },
-    {
-      type: "element",
-      name: "room_description",
-      wrapperElementName: "room_description",
-      collection: true,
-      typeInfo: "MSS.Room",
-    },
-    {
-      type: "element",
-      name: "service_price",
-      wrapperElementName: "service_price",
-      collection: true,
-      typeInfo: "MSS.Price",
-    },
-    {
-      type: "element",
-      name: "from_price",
-      typeInfo: "Decimal",
-    },
-    {
-      type: "element",
-      name: "base_price",
-      wrapperElementName: "base_price",
-      collection: true,
-      typeInfo: "MSS.Price",
-    },
-    {
-      type: "element",
-      name: "cancel_policies",
-      wrapperElementName: "cancel_policies",
-      collection: true,
-      typeInfo: "MSS.CancelPolicy",
-    },
-    {
-      type: "element",
-      name: "payment_terms",
-      wrapperElementName: "payment_terms",
-      collection: true,
-      typeInfo: "MSS.PaymentTerm",
-    },
-  ],
-};
+import type { Channel } from "../../types/response.js";
+import { Decimal, Text, list, object, wrapped } from "../engine.js";
+import CancelPolicy from "./CancelPolicy.js";
+import Offer from "./Offer.js";
+import PaymentTerm from "./PaymentTerm.js";
+import Price from "./Price.js";
+import Room from "./Room.js";
+import RoomPrice from "./RoomPrice.js";
+
+export default object<Channel>({
+  channel_id: Text,
+  offer_description: wrapped(
+    "offer_description",
+    list(() => Offer),
+  ),
+  room_price: wrapped(
+    "room_price",
+    list(() => RoomPrice),
+  ),
+  room_description: wrapped(
+    "room_description",
+    list(() => Room),
+  ),
+  service_price: wrapped(
+    "service_price",
+    list(() => Price),
+  ),
+  from_price: Decimal,
+  base_price: wrapped(
+    "base_price",
+    list(() => Price),
+  ),
+  cancel_policies: wrapped(
+    "cancel_policies",
+    list(() => CancelPolicy),
+  ),
+  payment_terms: wrapped(
+    "payment_terms",
+    list(() => PaymentTerm),
+  ),
+});

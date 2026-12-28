@@ -1,26 +1,9 @@
-export default {
-  type: "classInfo",
-  localName: "Contact",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "email",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "phone",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "fax",
-      typeInfo: "String",
-    },
-    {
-      type: "element",
-      name: "web",
-      typeInfo: "String",
-    },
-  ],
-};
+import type { Contact } from "../../types/response.js";
+import { Text, object } from "../engine.js";
+
+export default object<Contact>({
+  email: Text,
+  phone: Text,
+  fax: Text,
+  web: Text,
+});

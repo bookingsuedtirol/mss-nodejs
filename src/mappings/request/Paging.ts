@@ -1,16 +1,7 @@
-export default {
-  type: "classInfo",
-  localName: "Paging",
-  propertyInfos: [
-    {
-      type: "element",
-      name: "start",
-      typeInfo: "Integer",
-    },
-    {
-      type: "element",
-      name: "limit",
-      typeInfo: "Integer",
-    },
-  ],
-};
+import type { Paging } from "../../types/request.js";
+import { Integer, object } from "../engine.js";
+
+export default object<Paging>({
+  start: Integer,
+  limit: Integer,
+});
