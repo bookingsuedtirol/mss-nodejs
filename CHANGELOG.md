@@ -9,7 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Replace `jsonix` and `xmldom` with `fast-xml-parser` and a typed mapping engine
+- Correct request and response types which didn't match the XML (**breaking change**):
+  - Rename `SearchSpecial.offerId` to `offer_id`
+  - Rename `Details.extr_price` to `extra_price`
+  - Change `Options.picture_date` from `string` to `Date`
+  - Change `Room.room_lts_id` and `PaymentTerm.description` from `number` to `string`
+  - Change `RoomPrice.price_inclusive` from `Price[]` to `Price`
 - Update dependencies
+
+### Added
+
+- Add `theme` field to `SearchOffer` request type
+- Add `id_gog` and `id_lau` fields to `Matching` response type
+
+### Fixed
+
+- Fix error when setting `SearchSpecial.theme`
+- Send `Data.form`, which was silently dropped
+- Remove superfluous empty `<details/>` element sent along with `Data.details`
 
 ## [0.62.0] - 2026-12-28
 
