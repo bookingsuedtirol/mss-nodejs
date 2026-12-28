@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Reject requests with a clear error if `user`, `password` or `source` is missing
+- Decode entities with `@nodable/entities`, as the `htmlEntities` option of `fast-xml-parser` is deprecated
+- Ignore entities declared in the response's DOCTYPE
 
 ### Fixed
 

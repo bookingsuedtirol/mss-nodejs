@@ -1,3 +1,9 @@
+import {
+  COMMON_HTML,
+  CURRENCY,
+  ENTITY_ACTION,
+  EntityDecoder,
+} from "@nodable/entities";
 import { XMLParser } from "fast-xml-parser";
 
 // Mappings describe how an XML document relates to the typed request and
@@ -161,6 +167,14 @@ const isBlank = (text: string): boolean => text.trim().length === 0;
 const isNode = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
+// MSS sends numeric references (&#228;) and common HTML entities in
+// addition to the few named entities which XML predefines.
+export const entityDecoder = new EntityDecoder({
+  namedEntities: { ...COMMON_HTML, ...CURRENCY },
+  // MSS never declares its own entities, so rule out entity expansion attacks
+  onInputEntity: () => ENTITY_ACTION.BLOCK,
+});
+
 export class Unmarshaller<T> {
   readonly #document: Document<T>;
   readonly #parser = new XMLParser({
@@ -169,10 +183,7 @@ export class Unmarshaller<T> {
     ignorePiTags: true,
     parseTagValue: false,
     trimValues: false,
-    // decodes numeric character references (&#228;) as well as the named
-    // XML entities, which jsonix's DOM parser also resolved
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- the replacement needs an extra dependency
-    htmlEntities: true,
+    entityDecoder,
   });
 
   constructor(document: Document<T>) {

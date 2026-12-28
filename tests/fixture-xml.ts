@@ -10,6 +10,7 @@
  * Both work on the parse tree, so the result is still valid MSS XML.
  */
 import { XMLParser } from "fast-xml-parser";
+import { entityDecoder } from "../src/mappings/engine.js";
 
 // The demo hotel every scenario asks for; querying it keeps other
 // properties' data out of the fixtures entirely.
@@ -242,8 +243,7 @@ const parser = new XMLParser({
   ignorePiTags: true,
   parseTagValue: false,
   trimValues: false,
-  // eslint-disable-next-line @typescript-eslint/no-deprecated -- the replacement needs an extra dependency
-  htmlEntities: true,
+  entityDecoder,
 });
 
 export const toFixture = (xml: string): string => {

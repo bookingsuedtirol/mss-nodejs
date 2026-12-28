@@ -67,6 +67,23 @@ test("unknown elements are skipped", () => {
   assert.ok(!("surprise" in result));
 });
 
+test("decodes numeric, XML and HTML entities", () => {
+  const result = unmarshal(
+    "<root><result><hotel><id>1</id><name>S&#252;dtirol &#xFC; &amp; &quot;Caf&#xE9;&quot; &copy; &euro; &amp;amp; &unknown;</name></hotel></result></root>",
+  );
+  assert.equal(
+    result.result.hotel[0].name,
+    'Südtirol ü & "Café" © € &amp; &unknown;',
+  );
+});
+
+test("ignores entities declared by the document", () => {
+  const result = unmarshal(
+    '<!DOCTYPE root [<!ENTITY custom "expanded">]><root><header><result_id>&custom;</result_id></header></root>',
+  );
+  assert.equal(result.header.result_id, "&custom;");
+});
+
 test("parses custom types", () => {
   const result = unmarshal(
     "<root><result><hotel><id>1</id><bookable>1</bookable><informal_mail>0</informal_mail><cin>14:00, 15:00</cin><stars>3.5</stars><description>&lt;p&gt;Hi&lt;/p&gt;&lt;img src='x'&gt;</description></hotel></result></root>",
