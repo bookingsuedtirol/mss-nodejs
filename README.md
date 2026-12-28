@@ -20,7 +20,7 @@ MSS API v2.0 wrapper for Node.js projects.
 
 ## Runnable example
 
-`npm run dev`
+Copy `.env.example` to `.env`, fill in your credentials and run `npm run dev`.
 
 ## Example
 

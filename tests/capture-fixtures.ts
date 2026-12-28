@@ -8,13 +8,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import dotenv from "dotenv";
 import { Request } from "../src/index.js";
 import { Marshaller } from "../src/mappings/engine.js";
 import requestMappings from "../src/mappings/request/index.js";
 import { DEMO_HOTEL_ID, toFixture } from "./fixture-xml.js";
 
-dotenv.config();
+process.loadEnvFile();
 
 const marshaller = new Marshaller(requestMappings);
 

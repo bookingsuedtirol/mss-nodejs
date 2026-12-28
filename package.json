@@ -16,7 +16,7 @@
     "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.tests.json",
     "test": "tsx --test tests/*.test.ts",
-    "dev": "tsx ./src/examples/simple.ts"
+    "dev": "tsx ./examples/simple.ts"
   },
   "repository": {
     "type": "git",
@@ -43,7 +43,6 @@
     "@prettier/plugin-xml": "^3.4.2",
     "@types/node": "^24.19.5",
     "@types/sanitize-html": "^2.16.2",
-    "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "jiti": "^2.7.0",

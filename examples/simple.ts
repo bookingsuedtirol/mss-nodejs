@@ -1,6 +1,6 @@
-import dotenv from "dotenv";
-import { Client, Request } from "../index.js";
-dotenv.config();
+import { Client, Request } from "../src/index.js";
+
+process.loadEnvFile();
 
 const client = new Client();
 
