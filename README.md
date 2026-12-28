@@ -35,7 +35,7 @@ const client = new Client({
 
 const res = await client.request((req) => {
   req.header.method = "getHotelList";
-  req.request.search.id = ["11230"];
+  req.request.search.id = [11230];
   req.request.options = {
     hotel_details:
       Request.HotelDetails.BasicInfo |
@@ -67,6 +67,6 @@ try {
   }
 
   // handle generic errors
-  throw error;
+  throw err;
 }
 ```
