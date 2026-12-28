@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.62.0] - 2026-12-28
+
 ### Fixed
 
 - Send dates without time, as MSS rejects them otherwise (`Invalid value … for parameter …`)
