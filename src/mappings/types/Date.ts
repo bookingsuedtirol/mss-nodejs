@@ -4,7 +4,8 @@ const { Jsonix } = jsonix;
 export default Jsonix.Class(Jsonix.Schema.XSD.AnySimpleType, {
   name: "CustomTypes.Date",
   print(date: Date) {
-    return date.toJSON();
+    // MSS rejects dates which include a time
+    return date.toISOString().slice(0, 10);
   },
   parse(text: string) {
     Jsonix.Util.Ensure.ensureString(text);
